@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مخطط إنجاز المشاريع + مذكرة مواد البناء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6f4;
+    --surface: #ffffff;
+    --surface-soft: #eef2ee;
+    --primary: #4a6b5d;
+    --primary-light: #e4ede8;
+    --accent: #b87d4b;
+    --accent-light: #f6ebe1;
+    --text: #222b27;
+    --text-muted: #5c6b64;
+    --border: #dce3de;
+    --shadow: 0 8px 24px rgba(34, 43, 39, 0.06);
+  }
+
+  [data-theme="sand"] {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --surface-soft: #f1ece3;
+    --primary: #8c6239;
+    --primary-light: #f3e8dc;
+    --accent: #4c6b63;
+    --accent-light: #e5efec;
+    --text: #2c251e;
+    --text-muted: #6e6256;
+    --border: #e4ddd2;
+    --shadow: 0 8px 24px rgba(44, 37, 30, 0.06);
+  }
+
+  [data-theme="slate"] {
+    --bg: #f2f5f8;
+    --surface: #ffffff;
+    --surface-soft: #e9eff4;
+    --primary: #45627c;
+    --primary-light: #e2ebf2;
+    --accent: #7b6b8d;
+    --accent-light: #ede8f2;
+    --text: #1f2933;
+    --text-muted: #5b6977;
+    --border: #d8e1e8;
+    --shadow: 0 8px 24px rgba(31, 41, 51, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding-bottom: 60px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .brand {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn, .action-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover, .action-btn:hover {
+    background: var(--surface-soft);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .action-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .action-btn.primary:hover {
+    opacity: 0.92;
+  }
+
+  .theme-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: var(--surface-soft);
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+
+  .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1050px;
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .hero-text p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .progress-box {
+    min-width: 240px;
+    background: var(--surface-soft);
+    padding: 14px 18px;
+    border-radius: 14px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  /* Overview Grid */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .stat-badge.urgent {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .stat-card h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .stat-card p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  /* Day Sections */
+  .day-section {
+    display: none;
+  }
+
+  .day-section.active {
+    display: block;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .section-header h2 {
+    font-size: 1.26rem;
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+
+  .task-card.break-card {
+    border-right-color: var(--accent);
+    background: var(--surface-soft);
+  }
+
+  .task-card.done {
+    opacity: 0.62;
+  }
+
+  .task-card.done .task-title {
+    text-decoration: line-through;
+  }
+
+  .task-check {
+    width: 22px;
+    height: 22px;
+    margin-top: 4px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .task-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .break-card .pill {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .task-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    outline: none;
+  }
+
+  .task-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    outline: none;
+  }
+
+  [contenteditable="true"]:focus {
+    background: var(--surface-soft);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+
+  .task-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    border-radius: 7px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-soft);
+    color: var(--text);
+  }
+
+  /* Materials Interactive Study Page */
+  .study-toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+
+  .study-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .study-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .study-card-header {
+    padding: 15px 20px;
+    background: var(--surface-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+
+  .study-card-header h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .study-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mastered-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--surface);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .study-card.mastered .study-card-header {
+    background: var(--primary-light);
+  }
+
+  .study-card-body {
+    padding: 18px 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .study-card.collapsed .study-card-body {
+    display: none;
+  }
+
+  .study-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.92rem;
+  }
+
+  .study-table th, .study-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: right;
+    vertical-align: top;
+  }
+
+  .study-table th {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .study-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .study-list li {
+    padding-right: 16px;
+    position: relative;
+    font-size: 0.94rem;
+  }
+
+  .study-list li::before {
+    content: "•";
+    color: var(--accent);
+    font-weight: 800;
+    position: absolute;
+    right: 0;
+  }
+
+  .sub-list {
+    list-style: none;
+    margin-top: 6px;
+    padding-right: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .sub-list li::before {
+    content: "–";
+    color: var(--primary);
+  }
+
+  /* Quiz Mode Blur */
+  body.quiz-mode .quiz-hide {
+    filter: blur(5px);
+    background: var(--surface-soft);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+
+  body.quiz-mode .quiz-hide:hover,
+  body.quiz-mode .quiz-hide.revealed {
+    filter: none;
+  }
+
+  .golden-box {
+    background: var(--accent-light);
+    border-right: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .golden-box strong {
+    color: var(--accent);
+  }
+
+  .hint-bar {
+    margin-top: 22px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media print {
+    .toolbar, .task-controls, .hint-bar, .study-toolbar { display: none !important; }
+    .day-section { display: block !important; margin-bottom: 30px; }
+    .study-card.collapsed .study-card-body { display: block !important; }
+    body { background: #fff; }
+    .hero, .task-card, .stat-card, .study-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-group">
+    <span class="brand">📐 مخطط العمارة</span>
+    <button class="tab-btn active" onclick="switchTab('day1', this)">اليوم الأول (الجمعة)</button>
+    <button class="tab-btn" onclick="switchTab('day2', this)">اليوم الثاني (السبت)</button>
+    <button class="tab-btn" onclick="switchTab('materials', this)">📚 مذكرة مواد البناء</button>
+    <button class="tab-btn" onclick="switchTab('summary', this)">خريطة التسليمات</button>
+  </div>
+
+  <div class="toolbar-group">
+    <div class="theme-dots" title="تغيير الألوان الهادئة">
+      <span class="dot" style="background:#4a6b5d" onclick="setTheme('sage')"></span>
+      <span class="dot" style="background:#8c6239" onclick="setTheme('sand')"></span>
+      <span class="dot" style="background:#45627c" onclick="setTheme('slate')"></span>
+    </div>
+    <button class="action-btn" onclick="addTask()">+ إضافة مهمة</button>
+    <button class="action-btn" onclick="exportHTML()">⬇️ تحميل موقع (index.html)</button>
+    <button class="action-btn primary" onclick="window.print()">🖨️ طباعة / PDF</button>
+    <button class="action-btn" onclick="resetData()">↺ ضبط افتراضي</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-text">
+      <h1 contenteditable="true" id="planTitle">خطة إنجاز اللوحات والتاسكات في يومين</h1>
+      <p contenteditable="true" id="planSub">كلية الفنون الجميلة — قسم العمارة | اضغط على أي نص للتعديل المباشر، وكل التغييرات تُحفظ تلقائياً</p>
+    </div>
+    <div class="progress-box">
+      <div class="progress-top">
+        <span>إنجاز الجدول</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 1 -->
+  <div id="day1" class="day-section active">
+    <div class="section-header">
+      <h2>اليوم الأول (الجمعة) — التركيز على الإنشاء المعماري + متابعة الديزاين</h2>
+    </div>
+    <div class="task-list" id="list-day1"></div>
+  </div>
+
+  <!-- Day 2 -->
+  <div id="day2" class="day-section">
+    <div class="section-header">
+      <h2>اليوم الثاني (السبت) — حسم تاسكات التاريخ + استكمال الإنشاء والماتيريال</h2>
+    </div>
+    <div class="task-list" id="list-day2"></div>
+  </div>
+
+  <!-- Interactive Building Materials Study Page -->
+  <div id="materials" class="day-section">
+    <div class="section-header">
+      <h2>مذكرة ملخصة: مادة مواد البناء (Building Materials) — الفرقة الأولى عمارة</h2>
+      <span class="pill" id="studyProgressBadge">تمت مراجعة: 0 / 9 أقسام</span>
+    </div>
+
+    <div class="study-toolbar">
+      <input type="text" class="search-input" id="studySearch" placeholder="🔍 ابحث في المذكرة (مثلاً: جرانيت، خرسانة، سيكوريت، عزل...)" oninput="filterStudy(this.value)">
+      <div class="study-controls">
+        <button class="action-btn" id="quizBtn" onclick="toggleQuizMode()">🧠 وضع الاختبار الذاتي (إخفاء التعريفات)</button>
+        <button class="action-btn" onclick="toggleAllStudy(false)">فتح الكل</button>
+        <button class="action-btn" onclick="toggleAllStudy(true)">طي الكل</button>
+      </div>
+    </div>
+
+    <div id="studyContainer">
+      <!-- Section 1 -->
+      <div class="study-card" data-study-id="s1">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>أولاً: الخواص الأساسية لمواد البناء (كيف نقيم أي خامة؟)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s1', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <p style="margin-bottom:10px; color:var(--text-muted);">قبل اختيار أي خامة في التصميم أو التنفيذ، ندرسها من خلال 3 مجموعات من الخواص:</p>
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">النوع</th>
+                <th style="width:33%;">أهم الخصائص</th>
+                <th>المعنى المبسط للمذاكرة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. خواص فيزيائية</strong></td>
+                <td class="quiz-hide" onclick="this.classList.toggle('revealed')">الكثافة – المسامية – النفاذية – الامتصاص</td>
+                <td class="quiz-hide" onclick="this.classList.toggle('revealed')">وزن الخامة بالنسبة لحجمها، وكمية الفراغات بداخلها، وقدرتها على السماح بمرور الماء أو الرطوبة.</td>
+              </tr>
+              <tr>
+                <td><strong>2. خواص ميكانيكية</strong></td>
+                <td class="quiz-hide" onclick="this.classList.toggle('revealed')">مقاومة الضغط – مقاومة الشد – الصلادة – المرونة</td>
+                <td class="quiz-hide" onclick="this.classList.toggle('revealed')">قدرة الخامة على تحمل الأوزان دون أن تنكسر أو تنضغط أو تتخدش (مثال: الحجر والخرسانة ممتازان في الضغط، والحديد ممتاز في الشد).</td>
+              </tr>
+              <tr>
+                <td><strong>3. خواص حرارية وصوتية</strong></td>
+                <td class="quiz-hide" onclick="this.classList.toggle('revealed')">التوصيل الحراري – التمدد الحراري – العزل الصوتي</td>
+                <td class="quiz-hide" onclick="this.classList.toggle('revealed')">مدى انتقال الحرارة والصوت عبر الخامة، وتغير أبعادها مع ارتفاع أو انخفاض درجة الحرارة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 2.1 -->
+      <div class="study-card" data-study-id="s2">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثانياً (1): الأحجار الطبيعية (Natural Stones)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s2', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <p style="margin-bottom:10px; color:var(--text-muted);">تُستخرج من المحاجر وتُستخدم في الأساسات، الواجهات، الأرضيات، والأعمال الزخرفية:</p>
+          <ul class="study-list">
+            <li><strong>الجرانيت (Granite):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">حجر ناري صلب جداً، يتحمل الضغط والاحتكاك والعوامل الجوية. يُستخدم في الأرضيات كثيفة الحركة، الدرج، والواجهات السفلية.</span></li>
+            <li><strong>الرخام (Marble):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">حجر متحول ذو مظهر جمالي وعروق مميزة، أقل صلادة من الجرانيت ويتأثر بالأحماض. يُستخدم في التشطيبات الداخلية، الأرضيات، والحوائط.</span></li>
+            <li><strong>الحجر الجيري والرملي (Limestone & Sandstone):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">أحجار رسوبية سهلة التشكيل والنحت وخفيفة نسبياً، لكن مساميتها أعلى. تُستخدم في تكسيات الواجهات، الكرانيش، والحليات المعمارية.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2.2 -->
+      <div class="study-card" data-study-id="s3">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثانياً (2): الطوب (Bricks & Blocks)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s3', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <p style="margin-bottom:10px; color:var(--text-muted);">وحدات بناء أساسية تُستخدم في بناء الحوائط الحاملة والقواطيع:</p>
+          <ul class="study-list">
+            <li><strong>الطوب الطفلي / الأحمر (Clay Brick):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">مصنوع من الطفلة المحروقة، عازل جيد للحرارة والصوت، وأكثر الأنواع شيوعاً في المباني السكنية.</span></li>
+            <li><strong>الطوب الأسمنتي (Cement Brick):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">مصنوع من الأسمنت والرمل والركام، ثقيل وعالي التحمل، يُستخدم في الأساسات والأماكن المعرضة للرطوبة.</span></li>
+            <li><strong>الطوب الخفيف / البلوك الخلوي (AAC):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">خفيف الوزن جداً وممتاز في العزل الحراري والصوتي، ويقلل الأحمال الميتة على الهيكل الإنشائي.</span></li>
+            <li><strong>الطوب الحراري (Refractory Brick):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">يتحمل درجات الحرارة المرتفعة جداً، ويُستخدم في المداخن والأفران.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2.3 -->
+      <div class="study-card" data-study-id="s4">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثانياً (3): المواد الرابطة والخرسانة (Binders & Concrete)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s4', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <ul class="study-list">
+            <li><strong>الأسمنت البورتلاندي (Portland Cement):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">مادة رابطة هيدروليكية (تتصلب في وجود الماء). يُحفظ بعيداً عن الرطوبة حتى لا يشك قبل الاستخدام.</span></li>
+            <li><strong>الجبس والجير (Gypsum & Lime):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">مواد رابطة غير هيدروليكية؛ الجبس سريع الشك ويُستخدم في أعمال البياض الداخلي والكرانيش والأسقف المعلقة، بينما الجير يُستخدم في أعمال المونة والترميم.</span></li>
+            <li><strong>الخرسانة (Concrete):</strong>
+              <ul class="sub-list quiz-hide" onclick="this.classList.toggle('revealed')">
+                <li><strong>مكوناتها:</strong> أسمنت + ركام صغير (رمل) + ركام كبير (زلط أو سن) + ماء (+ إضافات عند الحاجة).</li>
+                <li><strong>الخرسانة العادية (Plain Concrete):</strong> تُستخدم في الفرشات أسفل الأساسات والأرضيات (تتحمل الضغط فقط).</li>
+                <li><strong>الخرسانة المسلحة (Reinforced Concrete):</strong> خرسانة + أسياخ حديد تسليح؛ تجمع بين مقاومة الخرسانة للضغط ومقاومة الحديد للشد.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2.4 -->
+      <div class="study-card" data-study-id="s5">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثانياً (4): المعادن (Metals)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s5', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <ul class="study-list">
+            <li><strong>الحديد والصلب (Iron & Steel):</strong>
+              <ul class="sub-list quiz-hide" onclick="this.classList.toggle('revealed')">
+                <li><strong>حديد التسليح:</strong> يوضع داخل الخرسانة لمقاومة قوى الشد.</li>
+                <li><strong>القطاعات المعدنية (I-Beam, H-Beam):</strong> تُستخدم في المنشآت المعدنية ذات البحور الواسعة (المصانع، الصالات، الكباري).</li>
+                <li><strong>عيبه الأساسي:</strong> الصدأ عند التعرض للرطوبة والأكسجين، وضعف مقاومته للحريق ما لم يُعزل.</li>
+              </ul>
+            </li>
+            <li><strong>الألومنيوم (Aluminum):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">خفيف الوزن، مقاوم للصدأ، سهل التشكيل. يُستخدم في الأبواب، الشبابيك، والواجهات الزجاجية (Curtain Walls).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2.5 -->
+      <div class="study-card" data-study-id="s6">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثانياً (5): الأخشاب (Timber / Wood)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s6', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <p style="margin-bottom:10px; color:var(--text-muted);">مادة طبيعية دافئة الملمس وسهلة التشغيل، لكنها تتأثر بالرطوبة والحشرات والحريق:</p>
+          <ul class="study-list">
+            <li><strong>أخشاب لينة (Softwoods):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">مثل الموسكي والسويد والعزيزي؛ خفيفة وسهلة التشغيل، تُستخدم في الشدات الخشبية، الأبواب، والأسقف.</span></li>
+            <li><strong>أخشاب صلبة (Hardwoods):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">مثل الزان والأرو والماهوجني؛ عالية الكثافة والصلادة، تُستخدم في الأثاث، الأرضيات (الباركيه)، والأبواب الفاخرة.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2.6 -->
+      <div class="study-card" data-study-id="s7">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثانياً (6): الزجاج (Glass)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s7', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <p style="margin-bottom:10px; color:var(--text-muted);">يُصنع أساساً من رمل السيليكا مع الصودا والجير، ويُستخدم للإضاءة الطبيعية والاتصال البصري:</p>
+          <ul class="study-list">
+            <li><strong>الزجاج المسطح العادي (Float Glass):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">للنوافذ القياسية.</span></li>
+            <li><strong>الزجاج السيكوريت / المقسّى (Tempered Glass):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">معالج حرارياً ليكون أقوى بـ 4 إلى 5 مرات من العادي، وعند الكسر يتفتت إلى قطع صغيرة غير حادة (للواجهات والأبواب).</span></li>
+            <li><strong>الزجاج المزدوج (Double Glazing):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">لوحان بينهما فراغ هوائي أو غاز خامل لتحقيق عزل حراري وصوتي ممتاز.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2.7 -->
+      <div class="study-card" data-study-id="s8">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثانياً (7): مواد العزل والتشطيب (Insulation & Finishing)</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s8', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <ul class="study-list">
+            <li><strong>العزل المائي (الرطوبة):</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">البيتومين، لفائف الأنسومات (الممبرين)، والمواد الأسمنتية العازلة؛ تُستخدم في الأساسات، الحمامات، والأسطح.</span></li>
+            <li><strong>العزل الحراري:</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">البوليسترين (الفوم)، الصوف الصخري، والصوف الزجاجي؛ تُستخدم في الأسطح والحوائط الخارجية لتقليل انتقال الحرارة.</span></li>
+            <li><strong>التشطيبات:</strong> <span class="quiz-hide" onclick="this.classList.toggle('revealed')">البياض (المحارة)، الدهانات (بلاستيك ولاكيه)، والسيراميك والبورسلين للأرضيات والحوائط.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="study-card" data-study-id="s9">
+        <div class="study-card-header" onclick="toggleStudyCard(this)">
+          <h3>ثالثاً: مفاتيح سريعة للحفظ في الامتحان</h3>
+          <div class="study-card-actions" onclick="event.stopPropagation()">
+            <label class="mastered-label"><input type="checkbox" onchange="toggleMastered('s9', this.checked)"> تمت المراجعة</label>
+          </div>
+        </div>
+        <div class="study-card-body" contenteditable="true">
+          <div class="golden-box">
+            <strong>قاعدة الذهب في الإنشاء:</strong>
+            <div class="quiz-hide" onclick="this.classList.toggle('revealed')">الخرسانة تتحمل <strong>الضغط</strong> ولا تتحمل الشد ← لذلك نضع <strong>حديد التسليح</strong> في مناطق الشد (مثل أسفل الكمرة والبلاطة).</div>
+          </div>
+          <div class="golden-box">
+            <strong>ترتيب الأحجار من الأقوى والأصلب للأسهل في النحت:</strong>
+            <div class="quiz-hide" onclick="this.classList.toggle('revealed')"><strong>الجرانيت</strong> (ناري، الأعلى صلادة ومقاومة للاحتكاك) ← <strong>الرخام</strong> (متحول، جمالي وأقل صلادة) ← <strong>الحجر الجيري والرملي</strong> (رسوبي، سهل النحت والتشكيل وأعلى مسامية).</div>
+          </div>
+          <ul class="study-list">
+            <li><strong>أي سؤال عن "سبب اختيار خامة":</strong> اربط الإجابة دائماً بـ <strong>(مكان الاستخدام + المؤثر الخارجي)</strong>.
+              <ul class="sub-list">
+                <li><strong>مثال:</strong> لماذا نستخدم الجرانيت في أرضيات المداخل العامة؟ <span class="quiz-hide" onclick="this.classList.toggle('revealed')">لأنه عالي الصلادة ومقاوم للاحتكاك والضغط الناتج عن كثافة الحركة.</span></li>
+                <li><strong>مثال:</strong> لماذا نستخدم البلوك الخلوي في القواطيع؟ <span class="quiz-hide" onclick="this.classList.toggle('revealed')">لأنه خفيف الوزن وعازل للحرارة والصوت فيقلل الحمل على السقف.</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div id="summary" class="day-section">
+    <div class="section-header">
+      <h2>خريطة المواد والتسليمات (الأولويات والثوابت المعمارية)</h2>
+    </div>
+    <div class="overview-grid">
+      <div class="stat-card">
+        <span class="stat-badge urgent">أولوية قصوى</span>
+        <h3>الإنشاء المعماري (عم - 1017)</h3>
+        <p>اللوحات المتبقية: 02، 03، 06، 07، 08 + تمرين السلم والمصعد (بدروم - دور ثاني) + اللوحة الجديدة الأسبوع ده.</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-badge urgent">تسليم الأحد</span>
+        <h3>تاسكات مادة التاريخ (2 تاسك)</h3>
+        <p>1) معبد الكاريثيون (بلان + قطاع + أنواع الأعمدة والمداخل). 2) مقارنة المسكن الإغريقي والمصري.</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-badge">متابعة وإعداد</span>
+        <h3>مادة الديزاين</h3>
+        <p>إرسال البلان لدكتور عبد الرحمن للمراجعة والتعديل، ثم تنفيذ القطاعين والواجهة.</p>
+      </div>
+      <div class="stat-card">
+        <span class="stat-badge">امتحان الإثنين</span>
+        <h3>ماتيريال (ميدترم)</h3>
+        <p>مذكرة مواد البناء المجمّعة موجودة في تبويب <strong>"📚 مذكرة مواد البناء"</strong> فوق بوضع الاختبار الذاتي.</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-badge">مراجعة سريعة قبل التسليم</span>
+      <h3>ثوابت لوحات الإنشاء المعماري (فرخ 100×70 سم)</h3>
+      <p style="margin-top:6px;">
+        • <strong>الأعمدة:</strong> 30×60 سم &nbsp;|&nbsp; <strong>الحوائط الخارجية:</strong> 25 سم &nbsp;|&nbsp; <strong>الحوائط الداخلية:</strong> 12 سم.<br>
+        • <strong>مقاييس الرسم:</strong> لوحات 02، 03، 07 (1:25) — لوحة 06 (مسقط وواجهة 1:50، قطاع 1:25) — لوحة 08 (سلم وقطاع 1:20، تفاصيل 1:5).<br>
+        • <strong>الإخراج:</strong> التزام كامل بـ Sheet Layout، وتدرج أوزان الخطوط (مقطوع تقيل، مرئي متوسط، أبعاد ومحاور خفيفة).
+      </p>
+    </div>
+  </div>
+
+  <div class="hint-bar">
+    <span>💡 تلميح: تقدر تعدل أي وقت أو نص في الجدول أو المذكرة بالضغط عليه مباشرة.</span>
+    <span>🔗 لمشاركة النسخة كـ Website: اضغط <strong>"⬇️ تحميل موقع (index.html)"</strong> وارفعه على Netlify Drop أو GitHub Pages.</span>
+  </div>
+</div>
+
+<script>
+const DEFAULT_DATA = {
+  theme: 'sage',
+  title: 'خطة إنجاز اللوحات والتاسكات في يومين',
+  sub: 'كلية الفنون الجميلة — قسم العمارة | اضغط على أي نص للتعديل المباشر، وكل التغييرات تُحفظ تلقائياً',
+  mastered: {},
+  day1: [
+    { id: 'd1-1', time: '09:00 ص – 09:15 ص', tag: 'خطوة فورية', title: 'إرسال بلان الديزاين لدكتور عبد الرحمن', desc: 'ابعت البلان في بداية اليوم عشان يراجعه ويرد عليك بالملاحظات أثناء شغلك في الإنشاء.', done: false, isBreak: false },
+    { id: 'd1-2', time: '09:15 ص – 12:15 م (3 ساعات)', tag: 'إنشاء معماري', title: 'استكمال لوحة 07 + لوحة 08 (الأجزاء المبدوءة)', desc: 'تقفيل المسقط الأفقي والقطاع (أ-أ) 1:25 للوحة 07، واستكمال سلم 08 (1:20) والتفاصيل (1:5) للاستفادة من الشغل الجاهز.', done: false, isBreak: false },
+    { id: 'd1-3', time: '12:15 م – 01:00 م (45 دقيقة)', tag: 'راحة', title: 'فصلة قصيرة + وجبة خفيفة', desc: 'ابعد عن اللوحة تماماً وريّح عينك وإيدك.', done: false, isBreak: true },
+    { id: 'd1-4', time: '01:00 م – 04:00 م (3 ساعات)', tag: 'إنشاء معماري', title: 'إنجاز لوحة 02 بالكامل (1:25)', desc: 'تجهيز الـ Layout على فرخ 100×70 سم، ورسم المسقط الأفقي + الواجهة الشرقية بأوزان الخطوط والأبعاد.', done: false, isBreak: false },
+    { id: 'd1-5', time: '04:00 م – 05:30 م (ساعة ونصف)', tag: 'راحة طويلة', title: 'غداء + راحة ذهنية', desc: 'استعادة التركيز قبل جلسة المساء.', done: false, isBreak: true },
+    { id: 'd1-6', time: '05:30 م – 08:30 م (3 ساعات)', tag: 'إنشاء معماري', title: 'لوحة 03 — المسقط الأفقي والواجهة الشرقية (1:25)', desc: 'رسم المسقط بدقة (حوائط 25/12 سم وأعمدة 30×60 سم) ثم إسقاط الواجهة الشرقية والمناسيب.', done: false, isBreak: false },
+    { id: 'd1-7', time: '08:30 م – 09:00 م (30 دقيقة)', tag: 'راحة', title: 'استراحة قصيرة', desc: 'مشروب دافئ وفصلة سريعة.', done: false, isBreak: true },
+    { id: 'd1-8', time: '09:00 م – 11:30 م (2.5 ساعة)', tag: 'إنشاء + ديزاين', title: 'قطاع لوحة 03 (1:25) + تعديلات بلان الديزاين', desc: 'إنهاء قطاع (أ-أ) للوحة 03 وإخراجها، ثم تنفيذ تعديلات دكتور عبد الرحمن على بلان الديزاين.', done: false, isBreak: false }
+  ],
+  day2: [
+    { id: 'd2-1', time: '09:00 ص – 12:00 م (3 ساعات)', tag: 'تاريخ (تسليم الأحد)', title: 'تاسك التاريخ 1: معبد الكاريثيون', desc: 'رسم البلان والقطاع، وتوضيح الأعمدة والمميز في كل مدخل، وأنواع الأعمدة والعمود المتكرر (أيوني/دوري/كورنثي).', done: false, isBreak: false },
+    { id: 'd2-2', time: '12:00 م – 12:45 م (45 دقيقة)', tag: 'راحة', title: 'فصلة قصيرة + حركة خفيفة', desc: 'تغيير جو سريع قبل التاسك الثاني.', done: false, isBreak: true },
+    { id: 'd2-3', time: '12:45 م – 03:15 م (2.5 ساعة)', tag: 'تاريخ (تسليم الأحد)', title: 'تاسك التاريخ 2: المسكن الإغريقي والمصري', desc: 'رسم البلانات وعمل المقارنة الشاملة (المناخ، الحالة الاجتماعية، مواد البناء) وتجهيز الملف/اللوحة للتسليم.', done: false, isBreak: false },
+    { id: 'd2-4', time: '03:15 م – 04:45 م (ساعة ونصف)', tag: 'راحة طويلة', title: 'غداء + راحة', desc: '—', done: false, isBreak: true },
+    { id: 'd2-5', time: '04:45 م – 07:45 م (3 ساعات)', tag: 'إنشاء معماري', title: 'تمرين 7 (سلم ومصعد) + مسقط وواجهة لوحة 06 (1:50)', desc: 'ضبط مناسيب القطاع الرأسي (-1.80 إلى +7.20) لتمرين 7، ثم رسم مسقط وواجهة لوحة 06 بمقياس 1:50.', done: false, isBreak: false },
+    { id: 'd2-6', time: '07:45 م – 08:15 م (30 دقيقة)', tag: 'راحة', title: 'استراحة قصيرة', desc: '—', done: false, isBreak: true },
+    { id: 'd2-7', time: '08:15 م – 10:15 م (ساعتان)', tag: 'إنشاء + ديزاين', title: 'قطاع لوحة 06 دورين (1:25) + واجهة/قطاعات الديزاين', desc: 'تقفيل قطاع (أ-أ) للوحة 06 ومراجعة أوزان الخطوط، مع استكمال خطوط الديزاين.', done: false, isBreak: false },
+    { id: 'd2-8', time: '10:15 م – 12:00 ص (ساعة و45 دقيقة)', tag: 'ماتيريال (امتحان الإثنين)', title: 'مراجعة مذكرة مواد البناء التفاعلية', desc: 'مراجعة الأقسام الـ 9 وتفعيل وضع الاختبار الذاتي في تبويب مذكرة مواد البناء.', done: false, isBreak: false }
+  ]
+};
+
+let state = JSON.parse(localStorage.getItem('arch_planner_v3')) || structuredClone(DEFAULT_DATA);
+if (!state.mastered) state.mastered = {};
+let currentTab = 'day1';
+
+function saveState() {
+  localStorage.setItem('arch_planner_v3', JSON.stringify(state));
+  updateProgress();
+}
+
+function setTheme(themeName) {
+  state.theme = themeName;
+  if (themeName === 'sage') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', themeName);
+  saveState();
+}
+
+function switchTab(tabId, btn) {
+  currentTab = tabId;
+  document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function renderList(dayKey) {
+  const container = document.getElementById('list-' + dayKey);
+  container.innerHTML = '';
+  state[dayKey].forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'task-card' + (item.isBreak ? ' break-card' : '') + (item.done ? ' done' : '');
+    card.innerHTML = `
+      <input type="checkbox" class="task-check" ${item.done ? 'checked' : ''} onchange="toggleDone('${dayKey}', ${idx})">
+      <div class="task-body">
+        <div class="task-meta">
+          <span class="pill" contenteditable="true" onblur="updateField('${dayKey}', ${idx}, 'time', this.innerText)">${item.time}</span>
+          <span class="pill" contenteditable="true" onblur="updateField('${dayKey}', ${idx}, 'tag', this.innerText)">${item.tag}</span>
+        </div>
+        <div class="task-title" contenteditable="true" onblur="updateField('${dayKey}', ${idx}, 'title', this.innerText)">${item.title}</div>
+        <div class="task-desc" contenteditable="true" onblur="updateField('${dayKey}', ${idx}, 'desc', this.innerText)">${item.desc}</div>
+      </div>
+      <div class="task-controls">
+        <button class="icon-btn" title="لأعلى" onclick="moveTask('${dayKey}', ${idx}, -1)">↑</button>
+        <button class="icon-btn" title="لأسفل" onclick="moveTask('${dayKey}', ${idx}, 1)">↓</button>
+        <button class="icon-btn" title="حذف" onclick="deleteTask('${dayKey}', ${idx})">✕</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleDone(dayKey, idx) {
+  state[dayKey][idx].done = !state[dayKey][idx].done;
+  renderList(dayKey);
+  saveState();
+}
+
+function updateField(dayKey, idx, field, val) {
+  state[dayKey][idx][field] = val.trim();
+  saveState();
+}
+
+function moveTask(dayKey, idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= state[dayKey].length) return;
+  const temp = state[dayKey][idx];
+  state[dayKey][idx] = state[dayKey][target];
+  state[dayKey][target] = temp;
+  renderList(dayKey);
+  saveState();
+}
+
+function deleteTask(dayKey, idx) {
+  state[dayKey].splice(idx, 1);
+  renderList(dayKey);
+  saveState();
+}
+
+function addTask() {
+  const targetDay = (currentTab === 'day2') ? 'day2' : 'day1';
+  if (currentTab !== 'day1' && currentTab !== 'day2') {
+    switchTab('day1', document.querySelectorAll('.tab-btn')[0]);
+  }
+  state[targetDay].push({
+    id: 'custom-' + Date.now(),
+    time: 'ساعة واحدة',
+    tag: 'مهمة إضافية',
+    title: 'اكتب عنوان المهمة الجديدة هنا',
+    desc: 'اكتب التفاصيل أو الملاحظات هنا...',
+    done: false,
+    isBreak: false
+  });
+  renderList(targetDay);
+  saveState();
+}
+
+/* Study Page Functions */
+function toggleStudyCard(headerEl) {
+  headerEl.parentElement.classList.toggle('collapsed');
+}
+
+function toggleAllStudy(collapse) {
+  document.querySelectorAll('.study-card').forEach(c => {
+    if (collapse) c.classList.add('collapsed');
+    else c.classList.remove('collapsed');
+  });
+}
+
+function toggleQuizMode() {
+  document.body.classList.toggle('quiz-mode');
+  document.querySelectorAll('.quiz-hide').forEach(el => el.classList.remove('revealed'));
+  const btn = document.getElementById('quizBtn');
+  if (document.body.classList.contains('quiz-mode')) {
+    btn.classList.add('primary');
+    btn.innerText = '👁️ إظهار الإجابات (إيقاف الاختبار)';
+  } else {
+    btn.classList.remove('primary');
+    btn.innerText = '🧠 وضع الاختبار الذاتي (إخفاء التعريفات)';
+  }
+}
+
+function toggleMastered(id, checked) {
+  state.mastered[id] = checked;
+  syncMasteredUI();
+  saveState();
+}
+
+function syncMasteredUI() {
+  const cards = document.querySelectorAll('.study-card');
+  let count = 0;
+  cards.forEach(card => {
+    const id = card.getAttribute('data-study-id');
+    const isMastered = !!state.mastered[id];
+    const cb = card.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isMastered;
+    if (isMastered) {
+      card.classList.add('mastered');
+      count++;
+    } else {
+      card.classList.remove('mastered');
+    }
+  });
+  document.getElementById('studyProgressBadge').innerText = `تمت مراجعة: ${count} / ${cards.length} أقسام`;
+}
+
+function filterStudy(query) {
+  const q = query.trim().toLowerCase();
+  document.querySelectorAll('.study-card').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (!q || text.includes(q)) {
+      card.style.display = 'block';
+      if (q) card.classList.remove('collapsed');
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function updateProgress() {
+  const allTasks = [...state.day1, ...state.day2].filter(t => !t.isBreak);
+  const completed = allTasks.filter(t => t.done).length;
+  const pct = allTasks.length ? Math.round((completed / allTasks.length) * 100) : 0;
+  document.getElementById('progressText').innerText = `${pct}% (${completed}/${allTasks.length})`;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function resetData() {
+  if (!confirm('هل تريد استعادة الجدول والمذكرة للحالة الافتراضية؟')) return;
+  state = structuredClone(DEFAULT_DATA);
+  setTheme(state.theme);
+  document.getElementById('planTitle').innerText = state.title;
+  document.getElementById('planSub').innerText = state.sub;
+  renderList('day1');
+  renderList('day2');
+  syncMasteredUI();
+  saveState();
+}
+
+function exportHTML() {
+  const docClone = document.documentElement.cloneNode(true);
+  const scriptTag = docClone.querySelector('script');
+  const updatedDefault = JSON.stringify(state);
+  scriptTag.textContent = scriptTag.textContent.replace(
+    /const DEFAULT_DATA = \{[\s\S]*?
+\};/,
+    `const DEFAULT_DATA = ${updatedDefault};`
+  );
+  const blob = new Blob(['<!DOCTYPE html>
+' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+}
+
+document.getElementById('planTitle').addEventListener('blur', function() {
+  state.title = this.innerText.trim();
+  saveState();
+});
+document.getElementById('planSub').addEventListener('blur', function() {
+  state.sub = this.innerText.trim();
+  saveState();
+});
+
+// Init
+setTheme(state.theme || 'sage');
+document.getElementById('planTitle').innerText = state.title;
+document.getElementById('planSub').innerText = state.sub;
+renderList('day1');
+renderList('day2');
+syncMasteredUI();
+updateProgress();
+</script>
+</body>
+</html>
